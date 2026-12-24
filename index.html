@@ -325,7 +325,7 @@ footer img{width:44px;height:44px;border-radius:13px;margin:0 auto 12px;}
   <div class="snum">01 / WORUM GEHT'S</div>
   <h2>Что <em>внутри</em></h2>
   <div class="blobs">
-    <div class="blob-c"><div class="ic">🧳</div><div class="t">Чемодан</div><div class="d">30 слов с артиклями</div></div>
+    <div class="blob-c"><div class="ic">🧳</div><div class="t">Чемодан</div><div class="d">10 слов с артиклями</div></div>
     <div class="blob-c"><div class="ic">🧭</div><div class="t">Куда едем</div><div class="d">nach / in die / ans</div></div>
     <div class="blob-c"><div class="ic">⏱</div><div class="t">Perfekt</div><div class="d">sein или haben</div></div>
     <div class="blob-c"><div class="ic">🏨</div><div class="t">Отель</div><div class="d">заселение и жалобы</div></div>
@@ -516,7 +516,7 @@ const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document
     {e:'📷',ar:'die',de:'Kamera',ru:'фотоаппарат',ex:'Die <b>Kamera</b> ist im Handgepäck.'},
     {e:'💊',ar:'die',de:'Medikamente',ru:'лекарства (мн.)',ex:'Nimm deine <b>Medikamente</b> mit.'},
     {e:'🏖',ar:'das',de:'Handtuch',ru:'полотенце',ex:'Das <b>Handtuch</b> ist noch nass.'},
-    {e:'💳',ar:'die',de:'Kreditkarte',ru:'банковская карта',ex:'Zahle ich mit <b>Kreditkarte</b>?'}
+    {e:'💳',ar:'die',de:'Kreditkarte',ru:'кредитная карта',ex:'Zahle ich mit <b>Kreditkarte</b>?'}
   ];
   const body=$('#kBody'), items=$('#items'), cnt=$('#kCount'), word=$('#kWord'), koffer=$('#koffer');
   let packed=0;
@@ -554,7 +554,7 @@ const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document
     {k:'Горы',de:'Wir fahren <b>in die</b> Berge.',ru:'Мы едем в горы.',
      why:'Горы — <b>во множественном числе</b>: die Berge. Мы едем внутрь массива, поэтому in die.'},
     {k:'Остров',de:'Wir fliegen <b>auf die</b> Insel.',ru:'Мы летим на остров.',
-     why:'На остров — сверху, на поверхность: <b>auf die Insel</b>. Так же auf Mallorca, auf Sylt.'},
+     why:'На остров — сверху, на поверхность: <b>auf die Insel</b>. С названием летят nach Mallorca, а уже там ты auf Mallorca, auf Sylt.'},
     {k:'Домой',de:'Ich fahre <b>nach Hause</b>.',ru:'Я еду домой.',
      why:'Устойчивое: <b>nach Hause</b> — движение домой. А «дома» без движения — <b>zu Hause</b>. Две разные вещи.'},
     {k:'Швейцария',de:'Ich fahre <b>in die</b> Schweiz.',ru:'Я еду в Швейцарию.',
@@ -597,7 +597,7 @@ const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document
     if(lock)return; lock=true; const p=P[i], ok=b.dataset.a===p.a;
     if(ok)score++;
     $$('.pf-b').forEach(x=>{x.disabled=true; if(x.dataset.a===p.a)x.classList.add('ok'); else if(x===b)x.classList.add('no');});
-    const filled=p.s.replace('___', p.a==='sein'?'<b>bin/ist</b>':'<b>habe/hat</b>');
+    const filled=p.s.replace('___', '<b>'+({Ich:['bin','habe'],Er:['ist','hat'],Sie:['ist','hat'],Wir:['sind','haben'],Die:['sind','haben']}[p.s.split(' ')[0]][p.a==='sein'?0:1])+'</b>');
     sent.innerHTML=filled;
     sc.textContent='счёт '+score+' из '+P.length;
     fb.innerHTML=(ok?'✓ Верно. ':'✗ Мимо. ')+p.n+'<br><span style="color:var(--red);font-weight:800;cursor:pointer" id="pfN">Дальше →</span>';
@@ -673,7 +673,7 @@ const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document
       ['a','Guten Abend. Ich habe ein Zimmer gebucht.','Добрый вечер. Я забронировал номер.'],
       ['b','Auf welchen Namen?','На какое имя?'],
       ['a','Auf den Namen Gribow. Für fünf Nächte.','На фамилию Грибов. На пять ночей.'],
-      ['b','Zimmer 214, zweiter Stock. Frühstück von sieben bis zehn.','Номер 214, второй этаж. Завтрак с семи до десяти.'],
+      ['b','Zimmer 214, zweiter Stock. Frühstück von sieben bis zehn.','Номер 214, третий этаж по-нашему. Завтрак с семи до десяти.'],
       ['a','Und wann muss ich auschecken?','А когда нужно выселиться?'],
       ['b','Bis elf Uhr. Schönen Aufenthalt!','До одиннадцати. Приятного пребывания!']]},
     {ic:'🔧',ti:'Жалоба',su:'слово kaputt решает всё',l:[
