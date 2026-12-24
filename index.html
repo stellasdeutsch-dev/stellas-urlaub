@@ -682,7 +682,7 @@ const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document
     {e:'<svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>',ar:'die',de:'Kamera',ru:'фотоаппарат',ex:'Die <b>Kamera</b> ist im Handgepäck.'},
     {e:'<svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',ar:'die',de:'Medikamente',ru:'лекарства (мн.)',ex:'Nimm deine <b>Medikamente</b> mit.'},
     {e:'<svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16"/><path d="M6 4v14h12V4"/><path d="M6 14h12M8 18v2M12 18v2M16 18v2"/></svg>',ar:'das',de:'Handtuch',ru:'полотенце',ex:'Das <b>Handtuch</b> ist noch nass.'},
-    {e:'<svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></svg>',ar:'die',de:'Kreditkarte',ru:'банковская карта',ex:'Kann ich mit <b>Kreditkarte</b> zahlen?'}
+    {e:'<svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></svg>',ar:'die',de:'Kreditkarte',ru:'кредитная карта',ex:'Kann ich mit <b>Kreditkarte</b> zahlen?'}
   ];
   const body=$('#kBody'), items=$('#items'), cnt=$('#kCount'), word=$('#kWord'), koffer=$('.koffer');
   let packed=0;
@@ -720,7 +720,7 @@ const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document
     {k:'Горы',de:'Wir fahren <b>in die</b> Berge.',ru:'Мы едем в горы.',
      why:'Горы — <b>во множественном числе</b>: die Berge. Мы едем внутрь массива, поэтому in die.'},
     {k:'Остров',de:'Wir fliegen <b>auf die</b> Insel.',ru:'Мы летим на остров.',
-     why:'На остров — сверху, на поверхность: <b>auf die Insel</b>. Так же auf Mallorca, auf Sylt.'},
+     why:'На остров — сверху, на поверхность: <b>auf die Insel</b>. С названием летят nach Mallorca, а уже там ты auf Mallorca, auf Sylt.'},
     {k:'Домой',de:'Ich fahre <b>nach Hause</b>.',ru:'Я еду домой.',
      why:'Устойчивое: <b>nach Hause</b> — движение домой. А «дома» без движения — <b>zu Hause</b>. Две разные вещи.'},
     {k:'Швейцария',de:'Ich fahre <b>in die</b> Schweiz.',ru:'Я еду в Швейцарию.',
@@ -763,7 +763,7 @@ const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document
     if(lock)return; lock=true; const p=P[i], ok=b.dataset.a===p.a;
     if(ok)score++;
     $$('.pf-b').forEach(x=>{x.disabled=true; if(x.dataset.a===p.a)x.classList.add('ok'); else if(x===b)x.classList.add('no');});
-    const filled=p.s.replace('___', p.a==='sein'?'<b>bin/ist</b>':'<b>habe/hat</b>');
+    const filled=p.s.replace('___', '<b>'+({Ich:['bin','habe'],Er:['ist','hat'],Sie:['ist','hat'],Wir:['sind','haben'],Die:['sind','haben']}[p.s.split(' ')[0]][p.a==='sein'?0:1])+'</b>');
     sent.innerHTML=filled;
     sc.textContent='счёт '+score+' из '+P.length;
     fb.innerHTML=(ok?'✓ Верно. ':'✗ Мимо. ')+p.n+'<br><span style="color:var(--red);font-weight:800;cursor:pointer" id="pfN">Дальше →</span>';
@@ -839,7 +839,7 @@ const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document
       ['a','Guten Abend. Ich habe ein Zimmer gebucht.','Добрый вечер. Я забронировал номер.'],
       ['b','Auf welchen Namen?','На какое имя?'],
       ['a','Auf den Namen Gribow. Für fünf Nächte.','На фамилию Грибов. На пять ночей.'],
-      ['b','Zimmer 214, zweiter Stock. Frühstück von sieben bis zehn.','Номер 214, второй этаж. Завтрак с семи до десяти.'],
+      ['b','Zimmer 214, zweiter Stock. Frühstück von sieben bis zehn.','Номер 214, третий этаж по-нашему. Завтрак с семи до десяти.'],
       ['a','Und wann muss ich auschecken?','А когда нужно выселиться?'],
       ['b','Bis elf Uhr. Schönen Aufenthalt!','До одиннадцати. Приятного пребывания!']]},
     {ic:'<svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>',ti:'Жалоба',su:'слово kaputt решает всё',l:[
